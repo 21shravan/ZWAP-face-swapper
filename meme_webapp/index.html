@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZWAP - Meme Face Swapper</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Impact&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="floating-emojis">
+        <div class="emoji" style="left: 10%; animation-delay: 0s;">😂</div>
+        <div class="emoji" style="left: 30%; animation-delay: 2s;">💀</div>
+        <div class="emoji" style="left: 50%; animation-delay: 4s;">🔥</div>
+        <div class="emoji" style="left: 70%; animation-delay: 1s;">👀</div>
+        <div class="emoji" style="left: 90%; animation-delay: 3s;">🤣</div>
+        <div class="emoji" style="left: 20%; animation-delay: 5s;">💯</div>
+        <div class="emoji" style="left: 80%; animation-delay: 6s;">🤡</div>
+    </div>
+    <div class="app-container">
+        <header>
+            <h1>ZWAP</h1>
+            <p>Powered by AI Deepfakes</p>
+        </header>
+
+        <main>
+            <div class="controls-panel">
+                <div class="upload-section">
+                    <div class="upload-group">
+                        <label for="meme-upload" class="section-label">1. Upload Target Meme</label>
+                        <input type="file" id="meme-upload" accept="image/*">
+                        <label for="meme-upload" class="preview-box" id="meme-preview">Click to select meme</label>
+                    </div>
+                    
+                    <div class="upload-group">
+                        <label for="face-upload" class="section-label">2. Upload Source Face</label>
+                        <input type="file" id="face-upload" accept="image/*">
+                        <label for="face-upload" class="preview-box" id="face-preview">Click to select face</label>
+                    </div>
+                </div>
+
+                <button id="swap-btn" class="primary-btn" disabled>
+                    <span class="btn-text">Generate AI Face Swap</span>
+                    <span class="loader hidden"></span>
+                </button>
+
+                <div id="status-message" class="status-message"></div>
+
+                <div class="editor-controls hidden" id="editor-controls">
+                    <h3>Meme Editor</h3>
+                    <div class="control-actions">
+                        <button id="add-text-btn" class="secondary-btn">Add Top Text</button>
+                        <button id="download-btn" class="success-btn">Download Meme</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="canvas-panel">
+                <div class="canvas-wrapper" id="canvas-wrapper">
+                    <!-- The canvas will be injected here after the AI swap -->
+                    <div class="empty-state" id="canvas-empty-state">
+                        <p>Upload images and click Generate to see the magic!</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+        <footer class="app-footer">
+            <p>Created by <span class="creator-name">SHRAVAN</span></p>
+        </footer>
+    </div>
+
+    <!-- Fabric.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/fabric.js/5.3.1/fabric.min.js"></script>
+    
+    <!-- Application Logic (Module for Gradio Client) -->
+    <script type="module" src="app.js"></script>
+</body>
+</html>
